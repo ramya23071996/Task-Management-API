@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: task-management-api
+    env: python
+    plan: free
+    buildCommand: ./build.sh
+    startCommand: gunicorn task_management_project.wsgi:application --bind 0.0.0.0:$PORT --workers 4
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: PYTHON_VERSION
+        value: 3.11
